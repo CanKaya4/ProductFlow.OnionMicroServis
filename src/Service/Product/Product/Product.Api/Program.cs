@@ -1,3 +1,4 @@
+using Product.Api.Middlewares;
 using Product.Application.Services;
 using Product.Infrastructure.Services;
 var builder = WebApplication.CreateBuilder(args);
@@ -12,7 +13,7 @@ builder.Services.AddApplicationService(builder.Configuration);
 builder.Services.AddOpenApi();
 
 var app = builder.Build();
-
+app.UseMiddleware<ExceptionHandlingMiddleware>();
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {

@@ -1,10 +1,13 @@
-﻿using Microsoft.Extensions.Configuration;
+﻿using FluentValidation;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.IdentityModel.Tokens;
+using Product.Application.Common.Behaviors;
 using Product.Application.Mapping.Category;
 using Product.Application.Mapping.Product;
 using System;
 using System.Collections.Generic;
+using System.Reflection;
 using System.Text;
 namespace Product.Application.Services
 {
@@ -18,7 +21,10 @@ namespace Product.Application.Services
                 cfg.AddProfile<CategoryMapping>();
             });
             services.AddValidatorsFromAssembly(Assembly.GetExecutingAssembly());
-            services.AddMediatR(cfg => cfg.RegisterServicesFromAssembly(typeof(ServiceRegistration).Assembly));
+            services.AddMediatR(cfg => {
+                cfg.RegisterServicesFromAssembly(typeof(ServiceRegistration).Assembly);
+                cfg.AddOpenBehavior(typeof(ValidationBehavior<,>));
+            });
             return services;
         }
     }
