@@ -1,4 +1,5 @@
 ﻿using AutoMapper;
+using Product.Application.Features.Commands.ProductCommands;
 using Product.Application.Features.Results.ProductResult;
 using System;
 using System.Collections.Generic;
@@ -19,6 +20,11 @@ namespace Product.Application.Mapping.Product
 
             CreateMap<ProductEntity, GetProductBySlugQueryResult>()
              .ForMember(dest => dest.CategoryName, opt => opt.MapFrom(src => src.Category != null ? src.Category.Name : "kategorisiz."));
+
+            CreateMap<UpdateProductCommand, ProductEntity>()
+   .ForMember(dest => dest.Id, opt => opt.Ignore()) 
+   .ForMember(dest => dest.Slug, opt => opt.Ignore()) 
+   .ForMember(dest => dest.CreatedDate, opt => opt.Ignore()); 
         }
     }
 }
