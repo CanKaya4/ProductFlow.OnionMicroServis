@@ -16,6 +16,9 @@ namespace Product.Application.Mapping.Product
 
             CreateMap<ProductEntity, GetProductByIdQueryResult>()
                 .ForMember(dest => dest.CategoryName, opt => opt.MapFrom(src => src.Category != null ? src.Category.Name : "kategorisiz."));
+
+            CreateMap<ProductEntity, GetProductBySlugQueryResult>()
+             .ForMember(dest => dest.CategoryName, opt => opt.MapFrom(src => src.Category != null ? src.Category.Name : "kategorisiz."));
         }
     }
 }
