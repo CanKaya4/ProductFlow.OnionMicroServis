@@ -1,0 +1,27 @@
+## Visual Studio ve Rider Geçici Dosyaları
+.vs/
+.idea/
+*.user
+*.userosscache
+*.sln.docuser
+
+## Build Çıktıları (Derleme Dosyaları)
+bin/
+obj/
+[Bb]in/
+[Oo]bj/
+
+## Publish ve Deploy Dosyaları
+publish/
+*.pfx
+*.publishsettings
+
+## ASP.NET Core Özel
+appsettings.Development.json
+# Not: Development ayarlarını bazen ekip paylaşmak ister ama
+# içinde şifre/bağlantı metni varsa mutlaka ignore edilmelidir.
+
+## Diğer Log ve Geçici Dosyalar
+*.log
+logs/
+TestResults/
