@@ -12,6 +12,7 @@ namespace Product.Application.Mapping.Category
         public CategoryMapping()
         {
             CreateMap<CategoryEntity, GetCategoryQueryResult>().ReverseMap();
+            CreateMap<CategoryEntity, GetCategoryByIdQueryResult>().ReverseMap();
         }
     }
 }
