@@ -10,14 +10,15 @@ namespace Product.Domain.Interfaces
     {
         Task<IEnumerable<T>> GetAllAsync();
         Task<IEnumerable<T>> GetAsync(
-        Expression<Func<T, bool>> filter = null,
-        Func<IQueryable<T>, IOrderedQueryable<T>> orderBy = null,
-        string includeProperties = "",
-        int? page = null,
-        int? pageSize = null);
+       Expression<Func<T, bool>> filter = null,
+       Func<IQueryable<T>, IOrderedQueryable<T>> orderBy = null,
+       int? skip = null,
+       int? take = null,
+       params Expression<Func<T, object>>[] includes);
+
         Task<T> GetByIdAsync(Guid id);
         Task AddAsync(T entity);
-        Task UpdateAsync(T entity); 
+        Task UpdateAsync(T entity);
         Task DeleteAsync(T entity);
     }
 }
