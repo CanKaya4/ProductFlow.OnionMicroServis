@@ -1,9 +1,10 @@
 ﻿using AutoMapper;
-using CategoryEntity = Product.Domain.Entities.Category;
+using Product.Application.Features.Commands.CategoryCommands;
+using Product.Application.Features.Results.CategoryResult;
 using System;
 using System.Collections.Generic;
 using System.Text;
-using Product.Application.Features.Results.CategoryResult;
+using CategoryEntity = Product.Domain.Entities.Category;
 
 namespace Product.Application.Mapping.Category
 {
@@ -13,6 +14,9 @@ namespace Product.Application.Mapping.Category
         {
             CreateMap<CategoryEntity, GetCategoryQueryResult>().ReverseMap();
             CreateMap<CategoryEntity, GetCategoryByIdQueryResult>().ReverseMap();
+
+            CreateMap<CategoryEntity, CreateCategoryCommand>().ReverseMap() ;
+            CreateMap<CategoryEntity, UpdateCategoryCommand>().ReverseMap();
         }
     }
 }
