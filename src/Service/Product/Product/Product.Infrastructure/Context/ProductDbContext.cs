@@ -14,5 +14,7 @@ namespace Product.Infrastructure.Context
         }
         public DbSet<Category> Categories { get; set;  }
         public DbSet<Domain.Entities.Product>  Products { get; set;  }
+
+     
     }
 }

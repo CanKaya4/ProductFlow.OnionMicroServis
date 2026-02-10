@@ -1,0 +1,11 @@
+version: '3.8'
+services:
+  product-db:
+    image: postgres:latest
+    container_name: product-postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: "0880"
+      POSTGRES_DB: ProductDb
+    ports:
+      - "5432:5432"
