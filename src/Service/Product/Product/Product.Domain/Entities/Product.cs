@@ -14,7 +14,7 @@ namespace Product.Domain.Entities
         public string ImageUrl { get; set; }
         public decimal Price { get; set; }
         public int Quantity { get; set; }
-        public int CategoryId { get; set; }
+        public Guid CategoryId { get; set; }
         public Category Category { get; set; }
         public DateTime? UpdateDate { get; set; }
     }
