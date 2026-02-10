@@ -16,7 +16,7 @@ namespace Product.Domain.Interfaces
        int? take = null,
        params Expression<Func<T, object>>[] includes);
 
-        Task<T> GetByIdAsync(Guid id);
+        Task<T> GetByIdAsync(Guid id, params Expression<Func<T, object>>[] includes);
         Task AddAsync(T entity);
         Task UpdateAsync(T entity);
         Task DeleteAsync(T entity);

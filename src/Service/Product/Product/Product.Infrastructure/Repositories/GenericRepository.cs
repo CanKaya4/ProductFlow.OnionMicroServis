@@ -32,13 +32,14 @@ namespace Product.Infrastructure.Repositories
 
         public async Task<IEnumerable<T>> GetAllAsync()
         {
-            return await _dbSet.ToListAsync();
+
+            return await _dbSet.AsNoTracking().ToListAsync();
         }
 
         public async Task<IEnumerable<T>> GetAsync(Expression<Func<T, bool>> filter = null, Func<IQueryable<T>, IOrderedQueryable<T>> orderBy = null, int? skip = null, int? take = null, params Expression<Func<T, object>>[] includes)
         {
             IQueryable<T> query = _dbSet;
-
+            query = query.AsNoTracking();
             if (filter != null)
                 query = query.Where(filter);
 
@@ -61,9 +62,15 @@ namespace Product.Infrastructure.Repositories
             return await query.ToListAsync();
         }
 
-        public async Task<T> GetByIdAsync(Guid id)
+        public async Task<T> GetByIdAsync(Guid id, params Expression<Func<T, object>>[] includes)
         {
-            return await _dbSet.FindAsync(id);
+            IQueryable<T> query = _dbSet;
+            query = query.AsNoTracking();
+            foreach (var item in includes)
+            {
+                query = query.Include(item);
+            }
+            return await query.FirstOrDefaultAsync(x => EF.Property<Guid>(x, "Id") == id);
         }
 
         public Task UpdateAsync(T entity)
