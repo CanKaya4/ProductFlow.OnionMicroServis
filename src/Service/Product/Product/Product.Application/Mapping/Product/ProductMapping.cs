@@ -22,9 +22,9 @@ namespace Product.Application.Mapping.Product
              .ForMember(dest => dest.CategoryName, opt => opt.MapFrom(src => src.Category != null ? src.Category.Name : "kategorisiz."));
 
             CreateMap<UpdateProductCommand, ProductEntity>()
-   .ForMember(dest => dest.Id, opt => opt.Ignore()) 
-   .ForMember(dest => dest.Slug, opt => opt.Ignore()) 
-   .ForMember(dest => dest.CreatedDate, opt => opt.Ignore()); 
+           .ForMember(dest => dest.Id, opt => opt.Ignore()) 
+           .ForMember(dest => dest.Slug, opt => opt.Ignore()) 
+           .ForMember(dest => dest.CreatedDate, opt => opt.Ignore()); 
         }
     }
 }

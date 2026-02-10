@@ -26,6 +26,9 @@ namespace Product.Application.Features.Handlers.ProductHandlers.Write
             var product = _mapper.Map<ProductEntity>(request);
             product.Slug = request.Name.ToSlug();
             product.CreatedDate = DateTime.UtcNow;
+
+            await _uow.Products.AddAsync(product);
+            await _uow.SaveChangesAsync();
         }
     }
 }
