@@ -1,0 +1,21 @@
+﻿using AutoMapper;
+using Product.Application.Features.Results.ProductResult;
+using System;
+using System.Collections.Generic;
+using System.Text;
+using ProductEntity = Product.Domain.Entities.Product;
+
+namespace Product.Application.Mapping.Product
+{
+    public class ProductMapping : Profile
+    {
+        public ProductMapping()
+        {
+            CreateMap<ProductEntity, GetProductQueryResult>()
+               .ForMember(dest => dest.CategoryName, opt => opt.MapFrom(src => src.Category != null ? src.Category.Name : "kategorisiz."));
+
+            CreateMap<ProductEntity, GetProductByIdQueryResult>()
+                .ForMember(dest => dest.CategoryName, opt => opt.MapFrom(src => src.Category != null ? src.Category.Name : "kategorisiz."));
+        }
+    }
+}
