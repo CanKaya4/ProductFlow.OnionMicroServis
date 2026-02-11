@@ -1,5 +1,6 @@
 ﻿using Log.Domain.Entities;
 using Microsoft.Extensions.Configuration;
+using MongoDB.Bson;
 using MongoDB.Driver;
 using System;
 using System.Collections.Generic;
@@ -17,5 +18,6 @@ namespace Log.Infrastructure.DbContext
         }
         public IMongoCollection<ProductLog> ProductLogs => _database.GetCollection<ProductLog>("ProductLogs");
         public IMongoCollection<CategoryLog> CategoryLogs => _database.GetCollection<CategoryLog>("CategoryLogs");
+        public IMongoCollection<BsonDocument> ApplicationLogs => _database.GetCollection<BsonDocument>("ApplicationLogs");
     }
 }

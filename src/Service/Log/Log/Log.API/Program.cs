@@ -6,20 +6,32 @@ using Microsoft.OpenApi;
 using MongoDB.Bson;
 using MongoDB.Bson.Serialization;
 using MongoDB.Bson.Serialization.Serializers;
+using MongoDB.Driver;
 using Serilog;
+
+
+
 
 
 BsonSerializer.RegisterSerializer(new GuidSerializer(GuidRepresentation.Standard));
 var builder = WebApplication.CreateBuilder(args);
+
+var connectionString = builder.Configuration.GetConnectionString("MongoConnection");
+var databaseName = builder.Configuration["MongoDatabaseName"];
+
+var mongoClient = new MongoClient(connectionString);
+
+var mongoDatabase = mongoClient.GetDatabase(databaseName);
+
 Serilog.Log.Logger = new LoggerConfiguration()
     .WriteTo.Console()
     .WriteTo.MongoDB(
-        databaseUrl: builder.Configuration.GetConnectionString("MongoConnection"),
-        collectionName: "ApplicationLogs")  
+        database: mongoDatabase,
+        collectionName: "ApplicationLogs")
     .Enrich.FromLogContext()
     .CreateLogger();
 
- 
+
 
 builder.Host.UseSerilog();
 // Add services to the container.
@@ -30,7 +42,7 @@ builder.Services.AddMassTransit(x =>
 {
     // 1. ADIM: Consumer sýnýflarýný MassTransit'e kaydet (Hata buradaydý)
     x.AddConsumer<ProductCreatedEventConsumer>();
-    x.AddConsumer<CategoryCreatedEventConsumer>();  
+    x.AddConsumer<CategoryCreatedEventConsumer>();
 
     x.UsingRabbitMq((context, cfg) =>
     {

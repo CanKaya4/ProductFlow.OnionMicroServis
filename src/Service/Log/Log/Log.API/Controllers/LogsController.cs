@@ -1,6 +1,7 @@
 ﻿using Log.Domain;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using MongoDB.Bson;
 
 namespace Log.API.Controllers
 {
@@ -33,6 +34,13 @@ namespace Log.API.Controllers
             var cLogs = await _logRepository.GetCategoryLogsAsync();
 
             return Ok(new { ProductLogs = pLogs, CategoryLogs = cLogs });
+        }
+        [HttpGet("system-logs")]
+        public async Task<IActionResult> GetSystemLogs()
+        {
+            var logs = await _logRepository.GetApplicationLogsAsync();
+            var jsonLogs = logs.Select(doc => doc.ToJson()).ToList();
+            return Ok(jsonLogs);
         }
     }
 }

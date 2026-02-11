@@ -1,6 +1,7 @@
 ﻿using Log.Domain;
 using Log.Domain.Entities;
 using Log.Infrastructure.DbContext;
+using MongoDB.Bson;
 using MongoDB.Driver;
 using System;
 using System.Collections.Generic;
@@ -35,6 +36,14 @@ namespace Log.Infrastructure.Repositories
         public async Task<List<CategoryLog>> GetCategoryLogsAsync()
         {
             return await _context.CategoryLogs.Find(_ => true).ToListAsync();
+        }
+        public async Task<List<BsonDocument>> GetApplicationLogsAsync()
+        {
+
+            return await _context.ApplicationLogs.Find(_ => true)
+             .SortByDescending(x => x["Timestamp"])
+             .Limit(100)
+             .ToListAsync();
         }
     }
 }
