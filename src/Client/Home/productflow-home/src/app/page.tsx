@@ -1,92 +1,134 @@
 "use client";
-import { useEffect, useState } from "react";
-import { IProduct } from "@/core/types/product.types";
+import { useState, useEffect } from "react";
+import { IProduct, IProductFilter } from "@/core/types/product.types";
 import { ProductService } from "@/core/services/productService";
 import ProductCard from "@/components/ProductCard";
+import ProductSkeleton from "@/components/ProductSkeleton";
 
 export default function HomePage() {
   const [products, setProducts] = useState<IProduct[]>([]);
   const [loading, setLoading] = useState(true);
-
- useEffect(() => {
+  const [hasMore, setHasMore] = useState(true); 
   
-    const loadData = async () => {
-      setLoading(true);
-    
-      const timer = new Promise((resolve) => setTimeout(resolve, 2000));
-      
-      try {
-        const [data] = await Promise.all([ProductService.getAll(), timer]);
-        setProducts(data);
-      } catch (err) {
-        console.error("Hata:", err);
-      } finally {
-        setLoading(false);
-      }
-    };
+  const [filters, setFilters] = useState<IProductFilter>({
+    pageNumber: 1,
+    pageSize: 5,
+    minPrice: undefined,
+    maxPrice: undefined
+  });
 
-    loadData();
-  }, []);
+  const loadData = async (isNewFilter = false) => {
+    setLoading(true);
+    try {
+      const currentFilters = isNewFilter ? { ...filters, pageNumber: 1 } : filters;
+      if (isNewFilter) setFilters(currentFilters);
 
-  const addToCart = (product: IProduct) => {
-    const cart = JSON.parse(localStorage.getItem("cart") || "[]");
-    localStorage.setItem("cart", JSON.stringify([...cart, product]));
+      const data = await ProductService.getAll(currentFilters);
+      setProducts(data);
 
-    window.dispatchEvent(new Event("cartUpdated"));
-    alert(`${product.name} sepete eklendi!`);
+      setHasMore(data.length === filters.pageSize);
+    } catch (err) {
+      console.error("Yükleme hatası:", err);
+      setHasMore(false);
+    } finally {
+      setLoading(false);
+    }
   };
 
+  useEffect(() => {
+    loadData();
+  }, [filters.pageNumber]);
+
   return (
-    <div className="min-h-screen bg-[#F8F9FA]">
-    
-      <nav className="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-gray-100">
-        <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <div className="w-8 h-8 bg-indigo-600 rounded-lg flex items-center justify-center shadow-lg shadow-indigo-200">
-              <span className="text-white font-bold text-lg">T</span>
+    <div className="min-h-screen bg-[#FBFBFE]">
+
+      <div className="max-w-[1400px] mx-auto px-4 py-10 flex flex-col md:flex-row gap-8">
+        
+        <aside className="w-full md:w-72 flex-shrink-0">
+          <div className="sticky top-24 space-y-8 bg-white p-7 rounded-[2rem] border border-gray-100 shadow-sm">
+            <div>
+              <h3 className="text-xl font-extrabold text-gray-900 mb-6 flex items-center gap-2">
+                <span className="w-1.5 h-6 bg-indigo-600 rounded-full"></span>
+                Filtrele
+              </h3>
+              
+              <div className="space-y-6">
+                <div className="space-y-3">
+                  <label className="text-sm font-bold text-gray-700 tracking-wide uppercase">Fiyat Aralığı</label>
+                  <div className="grid grid-cols-2 gap-3">
+                    <input 
+                      type="number" 
+                      placeholder="Min"
+                      className="w-full bg-gray-50 border border-transparent rounded-xl px-3 py-2.5 focus:bg-white focus:ring-2 focus:ring-indigo-500/20 outline-none transition-all text-sm"
+                      onChange={(e) => setFilters({...filters, minPrice: e.target.value ? Number(e.target.value) : undefined})}
+                    />
+                    <input 
+                      type="number" 
+                      placeholder="Max"
+                      className="w-full bg-gray-50 border border-transparent rounded-xl px-3 py-2.5 focus:bg-white focus:ring-2 focus:ring-indigo-500/20 outline-none transition-all text-sm"
+                      onChange={(e) => setFilters({...filters, maxPrice: e.target.value ? Number(e.target.value) : undefined})}
+                    />
+                  </div>
+                </div>
+
+                <button 
+                  onClick={() => loadData(true)}
+                  className="w-full bg-gray-900 text-white py-3.5 rounded-2xl font-bold hover:bg-indigo-600 transition-all shadow-lg shadow-gray-200 active:scale-95"
+                >
+                  Sonuçları Uygula
+                </button>
+
+                <button 
+                  onClick={() => {
+                    setFilters({ pageNumber: 1, pageSize: 5 });
+                  }}
+                  className="w-full text-gray-400 text-xs font-semibold hover:text-red-500 transition-colors"
+                >
+                  Filtreleri Sıfırla
+                </button>
+              </div>
             </div>
-            <span className="font-bold text-xl tracking-tight text-gray-800 italic">TekstilERP</span>
           </div>
+        </aside>
 
-          <button 
-            onClick={() => window.location.href = 'http://localhost:3001'}
-            className="relative p-2 text-gray-600 hover:text-indigo-600 transition-colors"
-          >
-            <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
-            </svg>
-            <span className="absolute top-0 right-0 bg-red-500 text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-bold">
-              !
+        <section className="flex-1">
+          <div className="mb-8 flex justify-between items-end">
+            <div>
+              <h2 className="text-3xl font-black text-gray-900 tracking-tight">Koleksiyonu Keşfet</h2>
+              <p className="text-gray-500 text-sm mt-1">Sizin için seçtiğimiz en yeni tekstil ürünleri.</p>
+            </div>
+            <span className="text-xs font-bold text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full uppercase">
+              Sayfa {filters.pageNumber}
             </span>
-          </button>
-        </div>
-      </nav>
-
-      
-      <main className="max-w-7xl mx-auto px-4 py-12">
-        <div className="mb-10 text-center md:text-left">
-          <h1 className="text-4xl font-extrabold text-gray-900 tracking-tight mb-2">
-            En Yeni Ürünlerimiz
-          </h1>
-          <p className="text-gray-500 max-w-2xl">
-           
-          </p>
-        </div>
-
-        {loading ? (
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 animate-pulse">
-            {[...Array(8)].map((_, i) => (
-              <div key={i} className="h-64 bg-gray-200 rounded-2xl"></div>
-            ))}
           </div>
-        ) : (
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
-            {products.map((p) => (
-              <ProductCard key={p.id} product={p} onAddToCart={addToCart} />
-            ))}
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            {loading 
+              ? [...Array(5)].map((_, i) => <ProductSkeleton key={i} />)
+              : products.map((p) => <ProductCard key={p.id} product={p} onAddToCart={() => {}} />)
+            }
           </div>
-        )}
-      </main>
+
+          <div className="mt-16 flex justify-center items-center gap-6">
+             <button 
+              disabled={filters.pageNumber === 1 || loading}
+              onClick={() => setFilters({...filters, pageNumber: (filters.pageNumber || 1) - 1})}
+              className="group flex items-center gap-2 px-6 py-3 rounded-2xl border border-gray-100 bg-white hover:border-indigo-600 transition-all disabled:opacity-20 font-bold text-sm text-gray-700"
+            >
+              <span>←</span> Önceki
+            </button>
+            
+            <button 
+              disabled={!hasMore || loading}
+              onClick={() => setFilters({...filters, pageNumber: (filters.pageNumber || 1) + 1})}
+              className="group flex items-center gap-2 px-8 py-3 rounded-2xl bg-white border border-gray-100 hover:border-indigo-600 transition-all disabled:opacity-20 font-bold text-sm text-indigo-600 shadow-sm"
+            >
+              Sonraki <span>→</span>
+            </button>
+          </div>
+        </section>
+
+      </div>
     </div>
   );
 }
