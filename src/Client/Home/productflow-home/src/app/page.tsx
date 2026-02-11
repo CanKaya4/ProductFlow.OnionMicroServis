@@ -12,7 +12,7 @@ export default function HomePage() {
   
   const [filters, setFilters] = useState<IProductFilter>({
     pageNumber: 1,
-    pageSize: 5,
+    pageSize: 8,
     minPrice: undefined,
     maxPrice: undefined
   });

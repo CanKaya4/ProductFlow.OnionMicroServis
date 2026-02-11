@@ -29,4 +29,17 @@ export const ProductService = {
 
     return result.data || [];
   },
+    getBySlug: async (slug: string): Promise<IProduct | null> => {
+    const response = await fetch(`${GATEWAY_URL}/Products/${slug}`, {
+      headers: { 
+        "accept": "*/*",
+      }
+    });
+
+  if (!response.ok) return null;
+  
+  const result = await response.json();
+  return result.data || result; 
+},
 };
+

@@ -1,16 +1,29 @@
 import { IProduct } from "@/core/types/product.types";
+import { useRouter } from "next/navigation";
+import Image from "next/image";
 
 interface ProductCardProps {
   product: IProduct;
   onAddToCart: (product: IProduct) => void;
 }
 export default function ProductCard({ product, onAddToCart }: ProductCardProps) {
+  const router = useRouter();
+  const isValidUrl = product.imageUrl && (product.imageUrl.startsWith('http') || product.imageUrl.startsWith('/'));
   return (
+    <div onClick={() => router.push(`/product/${product.slug}`)} 
+  className="cursor-pointer group"
+>
+      
     <div className="group relative bg-white border border-gray-100 rounded-2xl p-4 shadow-sm hover:shadow-xl transition-all duration-300 ease-in-out transform hover:-translate-y-1">
       <div className="aspect-square w-full overflow-hidden rounded-xl bg-gray-50 mb-4 flex items-center justify-center relative">
-        <span className="text-gray-400 text-xs italic text-center px-4">
-          {product.name} Görseli
-        </span>
+         
+       <Image
+  src={isValidUrl ? product.imageUrl : "https://images.pexels.com/photos/28216688/pexels-photo-28216688.png"}
+    alt={product.name}
+    fill
+    className="object-cover group-hover:scale-105 transition-transform duration-500"
+    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
+  />
         <span className="absolute top-2 left-2 bg-indigo-600 text-white text-[10px] font-bold px-2 py-1 rounded-full uppercase tracking-wider">
           Yeni
         </span>
@@ -43,6 +56,7 @@ export default function ProductCard({ product, onAddToCart }: ProductCardProps) 
           </svg>
         </button>
       </div>
+    </div>
     </div>
   );
 }
