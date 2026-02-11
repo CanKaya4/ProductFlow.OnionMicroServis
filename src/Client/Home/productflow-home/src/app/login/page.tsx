@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { apiFetch } from "@/core/api/apiClient";
+import Link from "next/link";
 
 export default function LoginPage() {
   const [email, setEmail] = useState("");
@@ -25,7 +26,7 @@ export default function LoginPage() {
 
     if (result.isSuccess) {
       const { accessToken, refreshToken } = result.data;
-      
+      document.cookie = `token=${result.data.accessToken}; path=/; max-age=3600; SameSite=Lax`;
       localStorage.setItem("token", accessToken);
       localStorage.setItem("refreshToken", refreshToken);
 
@@ -95,6 +96,14 @@ export default function LoginPage() {
             </button>
           </div>
         </form>
+        <div className="mt-8 text-center">
+          <p className="text-sm text-gray-500">
+            Hesabınız yok mu?{" "}
+           <Link href="/register" className="font-bold text-indigo-600 hover:underline">
+  Hemen Kayıt Ol
+</Link>
+          </p>
+        </div>
       </div>
     </div>
   );

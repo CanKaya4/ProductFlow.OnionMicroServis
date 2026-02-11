@@ -9,6 +9,7 @@ export default function HomePage() {
   const [loading, setLoading] = useState(true);
 
  useEffect(() => {
+  
     const loadData = async () => {
       setLoading(true);
     
