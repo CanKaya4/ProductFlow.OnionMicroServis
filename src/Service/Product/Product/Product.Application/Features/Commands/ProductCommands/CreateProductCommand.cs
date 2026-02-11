@@ -1,11 +1,12 @@
 ﻿using MediatR;
+using Product.Application.Common;
 using System;
 using System.Collections.Generic;
 using System.Text;
 
 namespace Product.Application.Features.Commands.ProductCommands
 {
-    public class CreateProductCommand : IRequest
+    public class CreateProductCommand : IRequest<Result<Guid>>
     {
         public string Name { get; set; }
         public string ProductCode { get; set; }
