@@ -13,6 +13,7 @@
   <ItemGroup>
     <Folder Include="Features\Results\" />
     <Folder Include="Features\Queries\" />
+    <Folder Include="Services\" />
   </ItemGroup>
 
   <ItemGroup>

@@ -10,6 +10,8 @@ using Microsoft.Extensions.DependencyInjection;
 using System;
 using System.Collections.Generic;
 using System.Text;
+using Microsoft.AspNetCore.Authorization;
+
 
 namespace Auth.Infrastructure.Services
 {
@@ -28,6 +30,7 @@ namespace Auth.Infrastructure.Services
             .AddDefaultTokenProviders();
 
             services.Configure<JwtSettings>(config.GetSection("JwtSettings"));
+           
             services.AddScoped<ITokenService, TokenService>();
 
             return services;
