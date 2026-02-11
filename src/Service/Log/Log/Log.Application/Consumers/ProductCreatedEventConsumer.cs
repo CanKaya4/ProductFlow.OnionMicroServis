@@ -2,6 +2,7 @@
 using Log.Domain.Entities;
 using MassTransit;
 using Product.Application.Common.Events;
+using Product.Domain.Common.Events;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -19,21 +20,31 @@ namespace Log.Application.Consumers
 
         public async Task  Consume(ConsumeContext<ProductCreatedEvent> context)
         {
-            var message = context.Message;
-
-            var logEntry = new ProductLog
+            try
             {
-                ProductId = message.Id,
-                ProductName = message.Name,
-                Action = "Yeni Ürün Eklendi",
-                LogLevel = Log.Domain.Enums.LogLevel.Information.ToString(),
-                Message = $"{message.Name} isimli yeni ürün sistem tarafından oluşturuldu.",
-                LogDate = DateTime.UtcNow
-            };
+                var message = context.Message;
 
-            await _logRepository.CreateProductLogAsync(logEntry);
+                var logEntry = new ProductLog
+                {
+                    ProductId = message.Id,
+                    ProductName = message.Name,
+                    Action = "Yeni Ürün Eklendi",
+                    LogLevel = Log.Domain.Enums.LogLevel.Information.ToString(),
+                    Message = $"{message.Name} isimli yeni ürün sistem tarafından oluşturuldu.",
+                    LogDate = DateTime.UtcNow
+                };
 
-            Console.WriteLine($"[LOG] Ürün eklendi: {message.Name} (ID: {message.Id})");
+                await _logRepository.CreateProductLogAsync(logEntry);
+            }
+            catch(Exception)
+            {
+                await context.Publish(new ProductCreationFailedEvent
+                {
+                    ProductId = context.Message.Id,
+                    Reason = "Log servisi MongoDB kaydı başarısız oldu."
+                });
+                throw;
+            }
         }
     }
 }

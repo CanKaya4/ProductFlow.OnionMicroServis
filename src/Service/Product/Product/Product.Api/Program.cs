@@ -2,7 +2,9 @@ using MassTransit;
 using Microsoft.OpenApi;
 using Product.Api.Middlewares;
 using Product.Application.Services;
+using Product.Infrastructure.Messaging.Consumers;
 using Product.Infrastructure.Services;
+
 var builder = WebApplication.CreateBuilder(args);
 
 
@@ -13,6 +15,8 @@ builder.Services.AddInfrastructureServices(builder.Configuration);
 builder.Services.AddApplicationService(builder.Configuration);
 builder.Services.AddMassTransit(x =>
 {
+    x.AddConsumer<ProductCreationFailedEventConsumer>();
+
     x.UsingRabbitMq((context, cfg) =>
     {
         cfg.Host("localhost", "/", h =>
@@ -20,6 +24,13 @@ builder.Services.AddMassTransit(x =>
             h.Username("guest");
             h.Password("guest");
         });
+
+        cfg.ReceiveEndpoint("product-rollback-queue", e =>
+        {
+            e.ConfigureConsumer<ProductCreationFailedEventConsumer>(context);
+        });
+
+        cfg.ConfigureEndpoints(context);
     });
 });
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
