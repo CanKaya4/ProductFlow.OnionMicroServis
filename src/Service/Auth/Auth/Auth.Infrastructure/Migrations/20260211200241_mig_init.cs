@@ -7,7 +7,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace Auth.Infrastructure.Migrations
 {
     /// <inheritdoc />
-    public partial class mig_1 : Migration
+    public partial class mig_init : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -161,6 +161,21 @@ namespace Auth.Infrastructure.Migrations
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                 });
+
+            migrationBuilder.InsertData(
+                table: "AspNetRoles",
+                columns: new[] { "Id", "ConcurrencyStamp", "Description", "Name", "NormalizedName" },
+                values: new object[] { new Guid("f6b1cd3f-c6ea-42c6-8a05-729b655ee7d2"), "123456", null, "Admin", "ADMIN" });
+
+            migrationBuilder.InsertData(
+                table: "AspNetUsers",
+                columns: new[] { "Id", "AccessFailedCount", "ConcurrencyStamp", "CreatedDate", "Email", "EmailConfirmed", "FullName", "LockoutEnabled", "LockoutEnd", "NormalizedEmail", "NormalizedUserName", "PasswordHash", "PhoneNumber", "PhoneNumberConfirmed", "RefreshToken", "RefreshTokenEndDate", "SecurityStamp", "TwoFactorEnabled", "UserName" },
+                values: new object[] { new Guid("32d0ce4f-bceb-4bc0-a150-9eec40948a6e"), 0, "8D42A5C1-00C4-4133-B370-F2E04438D99B", new DateTime(2026, 2, 11, 20, 2, 40, 873, DateTimeKind.Utc).AddTicks(9516), "admin@gmail.com", true, "admin admin", false, null, "ADMIN@GMAIL.COM", "ADMIN", "AQAAAAIAAYagAAAAEHZKiwlXSlXWgfjmt5Xl47ljIRuZ2q+tLpNurtrnWXrpKy1rpgRGhGMnQLvLQrMZNQ==", null, false, null, null, "2936A8AC-00C4-4133-B370-F2E04438D99B", false, "admin" });
+
+            migrationBuilder.InsertData(
+                table: "AspNetUserRoles",
+                columns: new[] { "RoleId", "UserId" },
+                values: new object[] { new Guid("f6b1cd3f-c6ea-42c6-8a05-729b655ee7d2"), new Guid("32d0ce4f-bceb-4bc0-a150-9eec40948a6e") });
 
             migrationBuilder.CreateIndex(
                 name: "IX_AspNetRoleClaims_RoleId",

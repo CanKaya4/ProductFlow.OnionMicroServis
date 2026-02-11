@@ -12,8 +12,8 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace Auth.Infrastructure.Migrations
 {
     [DbContext(typeof(AuthDbContext))]
-    [Migration("20260211115124_mig_1")]
-    partial class mig_1
+    [Migration("20260211200241_mig_init")]
+    partial class mig_init
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -53,6 +53,15 @@ namespace Auth.Infrastructure.Migrations
                         .HasDatabaseName("RoleNameIndex");
 
                     b.ToTable("AspNetRoles", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("f6b1cd3f-c6ea-42c6-8a05-729b655ee7d2"),
+                            ConcurrencyStamp = "123456",
+                            Name = "Admin",
+                            NormalizedName = "ADMIN"
+                        });
                 });
 
             modelBuilder.Entity("Auth.Domain.Entities.AppUser", b =>
@@ -131,6 +140,26 @@ namespace Auth.Infrastructure.Migrations
                         .HasDatabaseName("UserNameIndex");
 
                     b.ToTable("AspNetUsers", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("32d0ce4f-bceb-4bc0-a150-9eec40948a6e"),
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "8D42A5C1-00C4-4133-B370-F2E04438D99B",
+                            CreatedDate = new DateTime(2026, 2, 11, 20, 2, 40, 873, DateTimeKind.Utc).AddTicks(9516),
+                            Email = "admin@gmail.com",
+                            EmailConfirmed = true,
+                            FullName = "admin admin",
+                            LockoutEnabled = false,
+                            NormalizedEmail = "ADMIN@GMAIL.COM",
+                            NormalizedUserName = "ADMIN",
+                            PasswordHash = "AQAAAAIAAYagAAAAEHZKiwlXSlXWgfjmt5Xl47ljIRuZ2q+tLpNurtrnWXrpKy1rpgRGhGMnQLvLQrMZNQ==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "2936A8AC-00C4-4133-B370-F2E04438D99B",
+                            TwoFactorEnabled = false,
+                            UserName = "admin"
+                        });
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<System.Guid>", b =>
@@ -215,6 +244,13 @@ namespace Auth.Infrastructure.Migrations
                     b.HasIndex("RoleId");
 
                     b.ToTable("AspNetUserRoles", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            UserId = new Guid("32d0ce4f-bceb-4bc0-a150-9eec40948a6e"),
+                            RoleId = new Guid("f6b1cd3f-c6ea-42c6-8a05-729b655ee7d2")
+                        });
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<System.Guid>", b =>
