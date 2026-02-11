@@ -17,9 +17,13 @@ namespace Log.Infrastructure.Repositories
         }
         
 
-        public async Task CreateLogAsync(ProductLog log)
+        public async Task CreateProductLogAsync(ProductLog log)
         {
             await _context.ProductLogs.InsertOneAsync(log);
+        }
+        public async Task CreateCategoryLogAsync(CategoryLog log)
+        {
+            await _context.CategoryLogs.InsertOneAsync(log);
         }
 
     }

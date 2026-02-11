@@ -16,8 +16,9 @@ builder.Services.AddControllers();
 builder.Services.AddInfrastructureServices(builder.Configuration);
 builder.Services.AddMassTransit(x =>
 {
-    
+    // 1. ADIM: Consumer sýnýflarýný MassTransit'e kaydet (Hata buradaydý)
     x.AddConsumer<ProductCreatedEventConsumer>();
+    x.AddConsumer<CategoryCreatedEventConsumer>();  
 
     x.UsingRabbitMq((context, cfg) =>
     {
@@ -27,10 +28,14 @@ builder.Services.AddMassTransit(x =>
             h.Password("guest");
         });
 
-       
         cfg.ReceiveEndpoint("product-created-event-queue", e =>
         {
             e.ConfigureConsumer<ProductCreatedEventConsumer>(context);
+        });
+
+        cfg.ReceiveEndpoint("category-created-event-queue", e =>
+        {
+            e.ConfigureConsumer<CategoryCreatedEventConsumer>(context);
         });
     });
 });

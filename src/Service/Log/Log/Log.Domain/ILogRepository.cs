@@ -7,6 +7,7 @@ namespace Log.Domain
 {
     public interface ILogRepository
     {
-        Task CreateLogAsync(ProductLog log);
+        Task CreateProductLogAsync(ProductLog log);
+        Task CreateCategoryLogAsync(CategoryLog log);
     }
 }

@@ -4,7 +4,9 @@ using System.Text;
 
 namespace Product.Application.Common.Events
 {
-    internal class CategoryCreatedEvent
+    public record CategoryCreatedEvent
     {
+        public Guid Id { get; init; }
+        public string Name { get; init; }
     }
 }

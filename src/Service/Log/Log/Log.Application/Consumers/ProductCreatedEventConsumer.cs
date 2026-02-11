@@ -26,10 +26,12 @@ namespace Log.Application.Consumers
                 ProductId = message.Id,
                 ProductName = message.Name,
                 Action = "Yeni Ürün Eklendi",
+                LogLevel = Log.Domain.Enums.LogLevel.Information.ToString(),
+                Message = $"{message.Name} isimli yeni ürün sistem tarafından oluşturuldu.",
                 LogDate = DateTime.UtcNow
             };
 
-            await _logRepository.CreateLogAsync(logEntry);
+            await _logRepository.CreateProductLogAsync(logEntry);
 
             Console.WriteLine($"[LOG] Ürün eklendi: {message.Name} (ID: {message.Id})");
         }
