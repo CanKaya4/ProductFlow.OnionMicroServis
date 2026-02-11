@@ -32,7 +32,7 @@ builder.Services.AddSwaggerGen(c =>
     {
         Title = "ProductFlowServer API",
         Version = "v1.0.0",
-        Description = "FullStack Developer - 1. Aþama Task"
+        Description = "FullStack Developer"
     });
 });
 
