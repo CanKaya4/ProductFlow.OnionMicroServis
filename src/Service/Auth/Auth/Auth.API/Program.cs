@@ -1,8 +1,10 @@
 using Auth.Application.Services;
 using Auth.Domain.Entities;
+using Auth.Infrastructure.Context;
 using Auth.Infrastructure.Seed;
 using Auth.Infrastructure.Services;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.OpenApi;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -43,6 +45,12 @@ builder.Services.AddSwaggerGen(c =>
 });
 
 var app = builder.Build();
+using (var scope = app.Services.CreateScope())
+{
+    var context = scope.ServiceProvider.GetRequiredService<AuthDbContext>();
+    // Docker üzerinde db henüz oluþmamýþsa oluþturur ve migration'larý basar
+    context.Database.Migrate();
+}
 using (var scope = app.Services.CreateScope())
 {
     var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<AppRole>>();

@@ -1,7 +1,9 @@
 using MassTransit;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.OpenApi;
 using Product.Api.Middlewares;
 using Product.Application.Services;
+using Product.Infrastructure.Context;
 using Product.Infrastructure.Messaging.Consumers;
 using Product.Infrastructure.Services;
 
@@ -48,6 +50,12 @@ builder.Services.AddSwaggerGen(c =>
 });
 
 var app = builder.Build();
+using (var scope = app.Services.CreateScope())
+{
+    var context = scope.ServiceProvider.GetRequiredService<ProductDbContext>();
+    // Docker üzerinde db henüz oluþmamýþsa oluþturur ve migration'larý basar
+    context.Database.Migrate();
+}
 app.UseMiddleware<ExceptionHandlingMiddleware>();
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
