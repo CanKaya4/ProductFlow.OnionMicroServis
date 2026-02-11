@@ -1,8 +1,10 @@
 ﻿using FluentValidation;
+using MediatR;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.IdentityModel.Tokens;
 using Product.Application.Common.Behaviors;
+using Product.Application.Features.Validators.Product;
 using Product.Application.Mapping.Category;
 using Product.Application.Mapping.Product;
 using System;
@@ -15,15 +17,16 @@ namespace Product.Application.Services
     {
         public static IServiceCollection AddApplicationService(this IServiceCollection services, IConfiguration configuration)
         {
+            services.AddValidatorsFromAssembly(typeof(ProductAddValidator).Assembly);
             services.AddAutoMapper(cfg =>
             {
                 cfg.AddProfile<ProductMapping>();
                 cfg.AddProfile<CategoryMapping>();
             });
-            services.AddValidatorsFromAssembly(Assembly.GetExecutingAssembly());
+            
             services.AddMediatR(cfg => {
                 cfg.RegisterServicesFromAssembly(typeof(ServiceRegistration).Assembly);
-                cfg.AddOpenBehavior(typeof(ValidationBehavior<,>));
+                cfg.AddBehavior(typeof(IPipelineBehavior<,>), typeof(ValidationBehavior<,>));
             });
             return services;
         }

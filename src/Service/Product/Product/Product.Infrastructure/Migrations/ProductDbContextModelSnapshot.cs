@@ -41,6 +41,29 @@ namespace Product.Infrastructure.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Categories");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("888d8fcc-01c9-44e9-ba3f-e7d40e925677"),
+                            CreatedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsActive = false,
+                            Name = "Teknoloji"
+                        },
+                        new
+                        {
+                            Id = new Guid("c1cc4aa4-34cd-4521-b556-b0bda41a6fc4"),
+                            CreatedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsActive = false,
+                            Name = "Erkek Giyim"
+                        },
+                        new
+                        {
+                            Id = new Guid("8f75b3b7-1b11-464d-b156-cc85bfd5827b"),
+                            CreatedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsActive = false,
+                            Name = "Araç Aksesuar"
+                        });
                 });
 
             modelBuilder.Entity("Product.Domain.Entities.Product", b =>
@@ -82,7 +105,8 @@ namespace Product.Infrastructure.Migrations
 
                     b.Property<string>("Slug")
                         .IsRequired()
-                        .HasColumnType("text");
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)");
 
                     b.Property<DateTime?>("UpdateDate")
                         .HasColumnType("timestamp with time zone");
@@ -91,7 +115,152 @@ namespace Product.Infrastructure.Migrations
 
                     b.HasIndex("CategoryId");
 
+                    b.HasIndex("Slug")
+                        .IsUnique();
+
                     b.ToTable("Products");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("49ff6714-386c-42d9-8742-15dce7d38833"),
+                            CategoryId = new Guid("888d8fcc-01c9-44e9-ba3f-e7d40e925677"),
+                            CreatedDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Intel® Raptor Lake Core™ i7-13620H 10C/16T; 24MB L3; E-CORE Max 3.60GHZ P-CORE Max 4.90 GHZ; 45W",
+                            ImageUrl = "https://images.pexels.com/photos/33125275/pexels-photo-33125275.jpeg",
+                            IsActive = false,
+                            Name = "Monster Notebook 16 GB RAM RTX 3050 8GM DDR6",
+                            Price = 39.99m,
+                            ProductCode = "Monster Notebook 16 GB RAM RTX 3050 8GM DDR6",
+                            Quantity = 10,
+                            Slug = "monster-notebook-16-gb-ram-rtx-3050-8gb-ddr6"
+                        },
+                        new
+                        {
+                            Id = new Guid("83814b22-8da8-49be-892b-d87a72676788"),
+                            CategoryId = new Guid("888d8fcc-01c9-44e9-ba3f-e7d40e925677"),
+                            CreatedDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Intel Core i5, 16 GB RAM, RTX 3050 Ti",
+                            ImageUrl = "https://images.pexels.com/photos/19012051/pexels-photo-19012051.jpeg",
+                            IsActive = false,
+                            Name = "ASUS TUF Gaming F15",
+                            Price = 32999m,
+                            ProductCode = "Monster Notebook 16 GB RAM RTX 3050 8GM DDR6",
+                            Quantity = 6,
+                            Slug = "asus-tuf-gaming-f15"
+                        },
+                        new
+                        {
+                            Id = new Guid("c76a0448-81fe-4640-8c1f-a9ead417aa7c"),
+                            CategoryId = new Guid("888d8fcc-01c9-44e9-ba3f-e7d40e925677"),
+                            CreatedDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Intel Core i5, 8 GB RAM, 512 GB SSD",
+                            ImageUrl = "https://images.pexels.com/photos/19012056/pexels-photo-19012056.jpeg",
+                            IsActive = false,
+                            Name = "Lenovo IdeaPad 3",
+                            Price = 21999m,
+                            ProductCode = "Monster Notebook 16 GB RAM RTX 3050 8GM DDR6",
+                            Quantity = 12,
+                            Slug = "lenovo-ideapad-3"
+                        },
+                        new
+                        {
+                            Id = new Guid("5c1181b1-1f59-44f9-934c-04fa5b3ea21e"),
+                            CategoryId = new Guid("888d8fcc-01c9-44e9-ba3f-e7d40e925677"),
+                            CreatedDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Apple M1 işlemci, 8 GB RAM, 256 GB SSD",
+                            ImageUrl = "https://images.pexels.com/photos/19012037/pexels-photo-19012037.jpeg",
+                            IsActive = false,
+                            Name = "MacBook Air M1",
+                            Price = 34999m,
+                            ProductCode = "Monster Notebook 16 GB RAM RTX 3050 8GM DDR6",
+                            Quantity = 5,
+                            Slug = "macbook-air-m1"
+                        },
+                        new
+                        {
+                            Id = new Guid("6bb1b2f2-b3cd-4728-bb5e-e5466f2cf28d"),
+                            CategoryId = new Guid("c1cc4aa4-34cd-4521-b556-b0bda41a6fc4"),
+                            CreatedDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Slim fit, %100 pamuk, günlük kullanım",
+                            ImageUrl = "https://images.pexels.com/photos/12446409/pexels-photo-12446409.jpeg",
+                            IsActive = false,
+                            Name = "Erkek Basic Pamuk Tişört",
+                            Price = 299m,
+                            ProductCode = "Monster Notebook 16 GB RAM RTX 3050 8GM DDR6",
+                            Quantity = 50,
+                            Slug = "erkek-basic-pamuk-tisort"
+                        },
+                        new
+                        {
+                            Id = new Guid("6d5700f9-19df-4edf-bbf3-0ff6c49086a1"),
+                            CategoryId = new Guid("c1cc4aa4-34cd-4521-b556-b0bda41a6fc4"),
+                            CreatedDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Regular fit, esnek kumaş",
+                            ImageUrl = "https://images.pexels.com/photos/2897533/pexels-photo-2897533.jpeg",
+                            IsActive = false,
+                            Name = "Erkek Kot Pantolon",
+                            Price = 899m,
+                            ProductCode = "Monster Notebook 16 GB RAM RTX 3050 8GM DDR6",
+                            Quantity = 30,
+                            Slug = "erkek-kot-pantolon"
+                        },
+                        new
+                        {
+                            Id = new Guid("be3f0b53-e83e-42e6-b67e-f2175f2ed0b9"),
+                            CategoryId = new Guid("c1cc4aa4-34cd-4521-b556-b0bda41a6fc4"),
+                            CreatedDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Kışlık, polar iç astar",
+                            ImageUrl = "https://images.pexels.com/photos/15213206/pexels-photo-15213206.jpeg",
+                            IsActive = false,
+                            Name = "Erkek Kapüşonlu Sweatshirt",
+                            Price = 1199m,
+                            ProductCode = "Monster Notebook 16 GB RAM RTX 3050 8GM DDR6",
+                            Quantity = 20,
+                            Slug = "erkek-kapusonlu-sweatshirt"
+                        },
+                        new
+                        {
+                            Id = new Guid("3a9b38aa-b14c-4395-827e-840d8a8f035b"),
+                            CategoryId = new Guid("8f75b3b7-1b11-464d-b156-cc85bfd5827b"),
+                            CreatedDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Havalandırma ızgarasına takılabilir",
+                            ImageUrl = "https://images.pexels.com/photos/1708769/pexels-photo-1708769.jpeg",
+                            IsActive = false,
+                            Name = "Araç İçi Telefon Tutucu",
+                            Price = 249m,
+                            ProductCode = "Monster Notebook 16 GB RAM RTX 3050 8GM DDR6",
+                            Quantity = 40,
+                            Slug = "arac-ici-telefon-tutucu"
+                        },
+                        new
+                        {
+                            Id = new Guid("2ce54963-16b0-4782-8ad0-f0eb3932a2d7"),
+                            CategoryId = new Guid("8f75b3b7-1b11-464d-b156-cc85bfd5827b"),
+                            CreatedDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Universal uyumlu, yıkanabilir",
+                            ImageUrl = "https://images.pexels.com/photos/5625479/pexels-photo-5625479.jpeg",
+                            IsActive = false,
+                            Name = "Oto Koltuk Kılıfı Seti",
+                            Price = 1599m,
+                            ProductCode = "Monster Notebook 16 GB RAM RTX 3050 8GM DDR6",
+                            Quantity = 15,
+                            Slug = "oto-koltuk-kilifi-seti"
+                        },
+                        new
+                        {
+                            Id = new Guid("8cd2beb1-bfca-4656-858d-d1b9183042ef"),
+                            CategoryId = new Guid("8f75b3b7-1b11-464d-b156-cc85bfd5827b"),
+                            CreatedDate = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Katlanabilir, çok gözlü",
+                            ImageUrl = "https://images.pexels.com/photos/29807866/pexels-photo-29807866.jpeg",
+                            IsActive = false,
+                            Name = "Araç Bagaj Organizer",
+                            Price = 499m,
+                            ProductCode = "Monster Notebook 16 GB RAM RTX 3050 8GM DDR6",
+                            Quantity = 25,
+                            Slug = "arac-bagaj-organizer"
+                        });
                 });
 
             modelBuilder.Entity("Product.Domain.Entities.Product", b =>

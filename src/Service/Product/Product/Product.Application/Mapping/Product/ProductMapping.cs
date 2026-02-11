@@ -24,7 +24,10 @@ namespace Product.Application.Mapping.Product
             CreateMap<UpdateProductCommand, ProductEntity>()
            .ForMember(dest => dest.Id, opt => opt.Ignore()) 
            .ForMember(dest => dest.Slug, opt => opt.Ignore()) 
-           .ForMember(dest => dest.CreatedDate, opt => opt.Ignore()); 
+           .ForMember(dest => dest.CreatedDate, opt => opt.Ignore());
+
+            CreateMap<CreateProductCommand, ProductEntity>();
+          
         }
     }
 }
