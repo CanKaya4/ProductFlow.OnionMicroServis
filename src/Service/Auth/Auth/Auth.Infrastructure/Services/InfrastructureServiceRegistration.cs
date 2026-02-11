@@ -1,4 +1,7 @@
-﻿using Auth.Domain.Entities;
+﻿using Auth.Application.Interfaces;
+using Auth.Domain.Entities;
+using Auth.Domain.Settings;
+using Auth.Infrastructure.Concrete;
 using Auth.Infrastructure.Context;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -23,6 +26,9 @@ namespace Auth.Infrastructure.Services
                 })
             .AddEntityFrameworkStores<AuthDbContext>()
             .AddDefaultTokenProviders();
+
+            services.Configure<JwtSettings>(config.GetSection("JwtSettings"));
+            services.AddScoped<ITokenService, TokenService>();
 
             return services;
         }
