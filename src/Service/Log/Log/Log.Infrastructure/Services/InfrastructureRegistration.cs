@@ -1,4 +1,6 @@
-﻿using Log.Infrastructure.DbContext;
+﻿using Log.Domain;
+using Log.Infrastructure.DbContext;
+using Log.Infrastructure.Repositories;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using System;
@@ -13,6 +15,7 @@ namespace Log.Infrastructure.Services
         {
 
             services.AddSingleton<LogDbContext>();
+            services.AddScoped<ILogRepository,LogRepository>();
             return services;
         }
     }
