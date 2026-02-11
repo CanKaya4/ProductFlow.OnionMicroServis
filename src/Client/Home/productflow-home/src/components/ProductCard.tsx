@@ -8,7 +8,42 @@ interface ProductCardProps {
 }
 export default function ProductCard({ product, onAddToCart }: ProductCardProps) {
   const router = useRouter();
-  const isValidUrl = product.imageUrl && (product.imageUrl.startsWith('http') || product.imageUrl.startsWith('/'));
+const isValidUrl = 
+    product.imageUrl && 
+    product.imageUrl !== "string" && 
+    (product.imageUrl.startsWith('http') || product.imageUrl.startsWith('/'));
+
+    const displayImage = isValidUrl 
+    ? product.imageUrl 
+    : "https://images.pexels.com/photos/28216688/pexels-photo-28216688.png";
+const handleButtonClick = (e: React.MouseEvent) => {
+  e.preventDefault(); 
+  e.stopPropagation(); 
+
+  try {
+    if (typeof window !== 'undefined') {
+      const rawCart = localStorage.getItem("cart");
+      const existingCart = rawCart ? JSON.parse(rawCart) : [];
+ const productForCart = {
+          ...product,
+          image: displayImage 
+        };
+
+        const updatedCart = [...existingCart, productForCart];
+
+      localStorage.setItem("cart", JSON.stringify(updatedCart));
+
+      window.dispatchEvent(new CustomEvent("ADD_TO_CART", { detail: product }));
+    
+
+      if (onAddToCart) {
+        onAddToCart(product);
+      }
+    }
+  } catch (error) {
+    console.error("LocalStorage hatası:", error);
+  }
+};
   return (
     <div onClick={() => router.push(`/product/${product.slug}`)} 
   className="cursor-pointer group"
@@ -46,15 +81,14 @@ export default function ProductCard({ product, onAddToCart }: ProductCardProps) 
           <span className="text-[10px] text-green-600 font-semibold">Ücretsiz Kargo</span>
         </div>
         
-        <button
-          onClick={() => onAddToCart(product)}
-          className="bg-gray-900 text-white p-2 rounded-lg hover:bg-indigo-600 transition-colors duration-200 shadow-md"
-          title="Sepete Ekle"
-        >
-          <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
-          </svg>
-        </button>
+       <button
+        onClick={handleButtonClick}
+        className="bg-gray-900 text-white p-2 rounded-lg hover:bg-indigo-600 transition-colors"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
+        </svg>
+      </button>
       </div>
     </div>
     </div>

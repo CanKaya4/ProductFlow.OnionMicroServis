@@ -10,20 +10,16 @@ export default function LoginPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const router = useRouter();
-
   const handleLogin = async (e: React.FormEvent) => {
   e.preventDefault();
   setLoading(true);
   setError("");
-
   try {
     const response = await apiFetch("/Auth/login", {
       method: "POST",
       body: JSON.stringify({ email, password }),
     });
-
     const result = await response.json();
-
     if (result.isSuccess) {
       const { accessToken, refreshToken } = result.data;
       document.cookie = `token=${result.data.accessToken}; path=/; max-age=3600; SameSite=Lax`;
@@ -40,7 +36,6 @@ export default function LoginPage() {
     setLoading(false);
   }
 };
-
   return (
     <div className="min-h-screen flex items-center justify-center bg-[#F8F9FA] px-4">
       <div className="max-w-md w-full space-y-8 bg-white p-10 rounded-3xl shadow-xl shadow-gray-200/50 border border-gray-100">
@@ -77,13 +72,11 @@ export default function LoginPage() {
               />
             </div>
           </div>
-
           {error && (
             <div className="text-red-500 text-sm bg-red-50 p-3 rounded-lg border border-red-100 animate-shake">
               {error}
             </div>
           )}
-
           <div>
             <button
               type="submit"
@@ -100,8 +93,8 @@ export default function LoginPage() {
           <p className="text-sm text-gray-500">
             Hesabınız yok mu?{" "}
            <Link href="/register" className="font-bold text-indigo-600 hover:underline">
-  Hemen Kayıt Ol
-</Link>
+            Hemen Kayıt Ol
+          </Link>
           </p>
         </div>
       </div>
