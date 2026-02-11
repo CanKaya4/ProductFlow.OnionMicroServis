@@ -9,5 +9,7 @@ namespace Log.Domain
     {
         Task CreateProductLogAsync(ProductLog log);
         Task CreateCategoryLogAsync(CategoryLog log);
+        Task<List<ProductLog>> GetProductLogsAsync();  
+        Task<List<CategoryLog>> GetCategoryLogsAsync();  
     }
 }

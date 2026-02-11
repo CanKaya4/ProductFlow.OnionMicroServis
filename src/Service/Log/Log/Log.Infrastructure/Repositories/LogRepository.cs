@@ -1,6 +1,7 @@
 ﻿using Log.Domain;
 using Log.Domain.Entities;
 using Log.Infrastructure.DbContext;
+using MongoDB.Driver;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -15,7 +16,7 @@ namespace Log.Infrastructure.Repositories
         {
             _context = context;
         }
-        
+
 
         public async Task CreateProductLogAsync(ProductLog log)
         {
@@ -26,5 +27,14 @@ namespace Log.Infrastructure.Repositories
             await _context.CategoryLogs.InsertOneAsync(log);
         }
 
+        public async Task<List<ProductLog>> GetProductLogsAsync()
+        {
+            return await _context.ProductLogs.Find(_ => true).ToListAsync();
+        }
+
+        public async Task<List<CategoryLog>> GetCategoryLogsAsync()
+        {
+            return await _context.CategoryLogs.Find(_ => true).ToListAsync();
+        }
     }
 }
