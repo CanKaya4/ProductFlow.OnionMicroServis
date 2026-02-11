@@ -6,11 +6,22 @@ using Microsoft.OpenApi;
 using MongoDB.Bson;
 using MongoDB.Bson.Serialization;
 using MongoDB.Bson.Serialization.Serializers;
+using Serilog;
 
 
 BsonSerializer.RegisterSerializer(new GuidSerializer(GuidRepresentation.Standard));
 var builder = WebApplication.CreateBuilder(args);
+Serilog.Log.Logger = new LoggerConfiguration()
+    .WriteTo.Console()
+    .WriteTo.MongoDB(
+        databaseUrl: builder.Configuration.GetConnectionString("MongoConnection"),
+        collectionName: "ApplicationLogs")  
+    .Enrich.FromLogContext()
+    .CreateLogger();
 
+ 
+
+builder.Host.UseSerilog();
 // Add services to the container.
 
 builder.Services.AddControllers();

@@ -7,6 +7,7 @@ using Product.Application.Common.Events;
 using System;
 using System.Collections.Generic;
 using System.Text;
+using Serilog;
 
 namespace Log.Application.Consumers
 {
@@ -35,7 +36,13 @@ namespace Log.Application.Consumers
             };
 
             await _logRepository.CreateCategoryLogAsync(log);
-            Console.WriteLine($"[LOG] Kategori eklendi: {message.Name} (ID: {message.Id})");
+            Serilog.Log.Information("Kategori oluşturma eventi işlendi: {@CategoryInfo}", new
+            {
+                log.CategoryId,
+                log.CategoryName,
+                log.LogLevel,
+                ProcessedAt = DateTime.UtcNow
+            });
         }
     }
 }
