@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.EntityFrameworkCore.Diagnostics;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -19,7 +20,9 @@ namespace Auth.Infrastructure.Services
     {
         public static IServiceCollection AddInfrastructureServices(this IServiceCollection services, IConfiguration config)
         {
-            services.AddDbContext<AuthDbContext>(opt => opt.UseNpgsql(config.GetConnectionString("PostgreConnection")));
+            services.AddDbContext<AuthDbContext>(opt =>
+                opt.UseNpgsql(config.GetConnectionString("PostgreConnection"))
+                   .ConfigureWarnings(w => w.Ignore(RelationalEventId.PendingModelChangesWarning)));
 
             services.AddIdentity<AppUser, AppRole>(options => {
                 options.Password.RequiredLength = 6;

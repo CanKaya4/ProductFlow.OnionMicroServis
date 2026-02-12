@@ -6,6 +6,7 @@ using Auth.Infrastructure.Services;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.OpenApi;
+using Microsoft.EntityFrameworkCore.Diagnostics;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -47,9 +48,20 @@ builder.Services.AddSwaggerGen(c =>
 var app = builder.Build();
 using (var scope = app.Services.CreateScope())
 {
-    var context = scope.ServiceProvider.GetRequiredService<AuthDbContext>();
-    // Docker üzerinde db henüz oluþmamýþsa oluþturur ve migration'larý basar
-    context.Database.Migrate();
+    try
+    {
+        var context = scope.ServiceProvider.GetRequiredService<AuthDbContext>();
+        
+        context.Database.Migrate();
+
+        var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<AppRole>>();
+        await RoleSeed.SeedRolesAsync(roleManager);
+    }
+    catch (Exception ex)
+    {
+        var logger = scope.ServiceProvider.GetRequiredService<ILogger<Program>>();
+        logger.LogError(ex, "Veritabaný migration sýrasýnda bir hata oluþtu.");
+    }
 }
 using (var scope = app.Services.CreateScope())
 {
