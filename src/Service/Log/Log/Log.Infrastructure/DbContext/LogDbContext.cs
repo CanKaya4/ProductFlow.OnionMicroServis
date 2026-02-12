@@ -13,8 +13,14 @@ namespace Log.Infrastructure.DbContext
         private readonly IMongoDatabase _database;
         public LogDbContext(IConfiguration configuration)
         {
-            var client = new MongoClient(configuration.GetConnectionString("MongoConnection"));
-            _database = client.GetDatabase(configuration.GetValue<string>("MongoDatabaseName"));
+            var connStr = configuration.GetConnectionString("MongoConnection");
+            var dbName = configuration["MongoDatabaseName"]; 
+
+            if (string.IsNullOrEmpty(connStr))
+                throw new Exception("MongoDB ConnectionString bulunamadı! Lütfen environment değişkenlerini kontrol edin.");
+
+            var client = new MongoClient(connStr);
+            _database = client.GetDatabase(dbName ?? "LogDb");
         }
         public IMongoCollection<ProductLog> ProductLogs => _database.GetCollection<ProductLog>("ProductLogs");
         public IMongoCollection<CategoryLog> CategoryLogs => _database.GetCollection<CategoryLog>("CategoryLogs");

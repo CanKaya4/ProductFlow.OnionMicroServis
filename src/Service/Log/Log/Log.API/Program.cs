@@ -1,5 +1,7 @@
 
 using Log.Application.Consumers;
+using Log.Domain;
+using Log.Infrastructure.Repositories;
 using Log.Infrastructure.Services;
 using MassTransit;
 using Microsoft.OpenApi;
@@ -9,44 +11,49 @@ using MongoDB.Bson.Serialization.Serializers;
 using MongoDB.Driver;
 using Serilog;
 
-
-
-
-
 BsonSerializer.RegisterSerializer(new GuidSerializer(GuidRepresentation.Standard));
+
 var builder = WebApplication.CreateBuilder(args);
 
+
 var connectionString = builder.Configuration.GetConnectionString("MongoConnection");
-var databaseName = builder.Configuration["MongoDatabaseName"];
+var databaseName = builder.Configuration["MongoDatabaseName"] ?? "LogDb";
+var rabbitHost = builder.Configuration["RabbitMQ:Host"] ?? "rabbitmq";
 
-var mongoClient = new MongoClient(connectionString);
 
-var mongoDatabase = mongoClient.GetDatabase(databaseName);
+
+var mongoUrlBuilder = new MongoDB.Driver.MongoUrlBuilder(connectionString)
+{
+    DatabaseName = databaseName
+};
+var finalConnectionString = mongoUrlBuilder.ToString();
+
 
 Serilog.Log.Logger = new LoggerConfiguration()
     .WriteTo.Console()
-    .WriteTo.MongoDB(
-        database: mongoDatabase,
-        collectionName: "ApplicationLogs")
+    .WriteTo.MongoDB(finalConnectionString, collectionName: "ApplicationLogs")
     .Enrich.FromLogContext()
     .CreateLogger();
 
-
+builder.Host.UseSerilog();
 
 builder.Host.UseSerilog();
-// Add services to the container.
+
 
 builder.Services.AddControllers();
+
 builder.Services.AddInfrastructureServices(builder.Configuration);
+
+builder.Services.AddSingleton<IMongoClient>(new MongoClient(connectionString));
+
 builder.Services.AddMassTransit(x =>
 {
-    // 1. ADIM: Consumer sýnýflarýný MassTransit'e kaydet (Hata buradaydý)
     x.AddConsumer<ProductCreatedEventConsumer>();
     x.AddConsumer<CategoryCreatedEventConsumer>();
 
     x.UsingRabbitMq((context, cfg) =>
     {
-        cfg.Host("localhost", "/", h =>
+        cfg.Host(rabbitHost, "/", h =>
         {
             h.Username("guest");
             h.Password("guest");
@@ -63,22 +70,19 @@ builder.Services.AddMassTransit(x =>
         });
     });
 });
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-builder.Services.AddOpenApi();
+
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(c =>
 {
-
     c.SwaggerDoc("v1", new OpenApiInfo
     {
-        Title = "ProductFlowServer API",
+        Title = "ProductFlow Log Service API",
         Version = "v1.0.0",
-        Description = "FullStack Developer - 1. Aþama Task"
+        Description = "Microservice Log Management"
     });
 });
 
 var app = builder.Build();
-
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
