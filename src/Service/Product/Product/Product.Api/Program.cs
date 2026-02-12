@@ -15,23 +15,20 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllers();
 builder.Services.AddInfrastructureServices(builder.Configuration);
 builder.Services.AddApplicationService(builder.Configuration);
+
+var rabbitMqHost = builder.Configuration["RabbitMQ:Host"] ?? "rabbitmq";
+
 builder.Services.AddMassTransit(x =>
 {
     x.AddConsumer<ProductCreationFailedEventConsumer>();
-
     x.UsingRabbitMq((context, cfg) =>
     {
-        cfg.Host("localhost", "/", h =>
-        {
+        cfg.Host("rabbitmq", "/", h => {  
+            
             h.Username("guest");
             h.Password("guest");
         });
-
-        cfg.ReceiveEndpoint("product-rollback-queue", e =>
-        {
-            e.ConfigureConsumer<ProductCreationFailedEventConsumer>(context);
-        });
-
+ 
         cfg.ConfigureEndpoints(context);
     });
 });
@@ -52,9 +49,20 @@ builder.Services.AddSwaggerGen(c =>
 var app = builder.Build();
 using (var scope = app.Services.CreateScope())
 {
-    var context = scope.ServiceProvider.GetRequiredService<ProductDbContext>();
-    // Docker üzerinde db henüz oluþmamýþsa oluþturur ve migration'larý basar
-    context.Database.Migrate();
+    var services = scope.ServiceProvider;
+    try
+    {
+        var context = services.GetRequiredService<ProductDbContext>();
+        if (context.Database.GetPendingMigrations().Any())
+        {
+            context.Database.Migrate();
+        }
+    }
+    catch (Exception ex)
+    {
+        var logger = services.GetRequiredService<ILogger<Program>>();
+        logger.LogError(ex, "DB Hatasý");
+    }
 }
 app.UseMiddleware<ExceptionHandlingMiddleware>();
 // Configure the HTTP request pipeline.
