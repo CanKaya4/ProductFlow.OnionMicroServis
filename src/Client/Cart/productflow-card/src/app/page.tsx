@@ -12,7 +12,7 @@ export default function CartPage() {
     if (savedCart) {
       try { setCartItems(JSON.parse(savedCart)); } 
       catch (e) { console.error("Hata:", e); }
-    }
+    } 
 
     const handleStorageChange = () => {
       const updated = localStorage.getItem("cart");
