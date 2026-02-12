@@ -36,10 +36,15 @@ Proje, modern yazılım mimarilerinin bir birleşimi olarak tasarlanmıştır:
     ```bash
     docker-compose up --build -d
     ```
+	Eğer `docker-compose up` sonrası bazı servislerin çalışmadığını fark ederseniz, şu komutu kullanarak sadece duran servisleri tekrar tetikleyebilirsiniz:
+	```bash
+    docker-compose up --build -d
+
 3.  Uygulamaya erişin:
     * **Ana Sayfa (Gateway):** [http://localhost:5000](http://localhost:5000)  
     * **Sepet Sayfası:** [http://localhost:5000/cart](http://localhost:5000/cart)
-
+	* **Test Maili:** admin@gmail.com
+	* **Test Şifresi** admin123
 ---
 
 ##  Uygulanan Tasarım Desenleri ve Prensipler
