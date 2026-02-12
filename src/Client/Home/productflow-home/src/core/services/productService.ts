@@ -1,7 +1,7 @@
 import { IProduct, IApiResponse, IProductFilter } from "../types/product.types";
 
 
-const GATEWAY_URL = process.env.NEXT_PUBLIC_GATEWAY_URL;
+const GATEWAY_URL = "http://localhost:5000/api";
 
 export const ProductService = {
   getAll: async (filter?: IProductFilter): Promise<IProduct[]> => {

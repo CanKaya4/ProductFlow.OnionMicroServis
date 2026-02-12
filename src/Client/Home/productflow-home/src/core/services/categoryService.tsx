@@ -1,4 +1,4 @@
-const GATEWAY_URL = process.env.NEXT_PUBLIC_GATEWAY_URL;
+const GATEWAY_URL = "http://localhost:5000/api";
 
 export const CategoryService = {
   getAll: async () => {

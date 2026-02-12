@@ -2,7 +2,9 @@ import { IRegisterRequest } from "../types/auth.types";
 import { IApiResponse } from "../types/product.types";
 import { apiFetch } from "../api/apiClient";
 
+
 export const AuthService = {
+  
   register: async (data: IRegisterRequest): Promise<IApiResponse<any>> => {
     const response = await apiFetch("/Auth/register", {
       method: "POST",

@@ -27,9 +27,9 @@ Proje, modern yazılım mimarilerinin bir birleşimi olarak tasarlanmıştır:
 
 ##  Kurulum 
 
-1.  Projeyi klonlayın:
+1.  Projeyi klonlayın: (Branch'i seçmeyi unutmayın)
     ```bash
-    git clone [https://github.com/kullaniciadi/proje-adi.git](https://github.com/kullaniciadi/proje-adi.git)
+    git clone -b prod/v1.0.0  https://github.com/CanKaya4/ProductFlow.OnionMicroServis.git
     cd proje-adi
     ```
 2.  Tüm sistemi ayağa kaldırın:
@@ -38,11 +38,10 @@ Proje, modern yazılım mimarilerinin bir birleşimi olarak tasarlanmıştır:
     ```
 	Eğer `docker-compose up` sonrası bazı servislerin çalışmadığını fark ederseniz, şu komutu kullanarak sadece duran servisleri tekrar tetikleyebilirsiniz:
 	```bash
-    docker-compose up --build -d
+    docker-compose up
 
 3.  Uygulamaya erişin:
     * **Ana Sayfa (Gateway):** [http://localhost:5000](http://localhost:5000)  
-    * **Sepet Sayfası:** [http://localhost:5000/cart](http://localhost:5000/cart)
 	* **Test Maili:** admin@gmail.com
 	* **Test Şifresi** admin123
 ---
