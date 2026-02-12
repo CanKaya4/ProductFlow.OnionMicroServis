@@ -1,0 +1,133 @@
+services:
+
+  product-db:
+    image: postgres:latest
+    container_name: product-postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: "0880"
+      POSTGRES_DB: ProductDb
+      PGDATA: /var/lib/postgresql/data/pgdata
+    ports:
+      - "5433:5432"
+    volumes:
+
+      - ./init-db.sql:/docker-entrypoint-initdb.d/init-db.sql
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: rabbitmq
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    environment:
+      - RABBITMQ_DEFAULT_USER=guest
+      - RABBITMQ_DEFAULT_PASS=guest
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "check_running"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      
+  mongodb:
+    image: mongo:latest
+    container_name: mongodb
+    ports:
+      - "27017:27017"
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=admin
+      - MONGO_INITDB_ROOT_PASSWORD=password
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+
+  auth-api:
+    build:
+      context: .
+      dockerfile: src/Service/Auth/Auth/Auth.API/Dockerfile
+    container_name: auth-api
+    depends_on:
+      product-db:
+        condition: service_healthy
+    environment:
+      - ConnectionStrings__PostgreConnection=Host=product-db;Port=5432;Database=AuthDb;Username=postgres;Password=0880;Pooling=true;Trust Server Certificate=true;
+
+  product-api:
+    build:
+      context: .
+      dockerfile: src/Service/Product/Product/Product.Api/Dockerfile
+    container_name: product-api
+    depends_on:
+      product-db:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    environment:
+      # ---  - MT_LICENSE=${MASSTRANSIT_LICENSE}  ---   
+      - ConnectionStrings__DefaultConnection=Host=product-db;Port=5432;Database=ProductDb;Username=postgres;Password=0880;Pooling=true;Trust Server Certificate=true;
+      - RabbitMQ__Host=rabbitmq
+
+  log-api:
+    build:
+      context: .
+      dockerfile: src/Service/Log/Log/Log.API/Dockerfile
+    container_name: log-api
+    depends_on:
+      mongodb:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    environment:
+     # ---  - MT_LICENSE=${MASSTRANSIT_LICENSE}  ---
+      - ConnectionStrings__MongoConnection=mongodb://admin:password@mongodb:27017/?authSource=admin
+      - RabbitMQ__Host=rabbitmq
+      - MongoDatabaseName=LogDb
+
+
+  gateway:
+    build:
+      context: .
+      dockerfile: src/ApiGateway/Gateway/Dockerfile
+    container_name: api-gateway
+    ports:
+      - "5000:8080"
+    depends_on:
+      - auth-api
+      - product-api
+      - log-api
+
+
+  home-app:
+    build:
+      context: ./src/Client/Home/productflow-home
+      dockerfile: Dockerfile
+    container_name: home-app
+    ports:
+      - "3000:3000"
+    environment:
+      - NEXT_PUBLIC_API_URL=http://localhost:5000/api
+
+  cart-app:
+    build:
+      context: ./src/Client/Cart/productflow-card
+      dockerfile: Dockerfile
+    container_name: cart-app
+    ports:
+      - "3001:3001"
+    environment:
+      - NEXT_PUBLIC_API_URL=http://localhost:5000/api
+
+volumes:
+  mongo-data:
+  postgres-data: 

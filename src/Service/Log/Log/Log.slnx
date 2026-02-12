@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="Log.API/Log.API.csproj" />
+  <Project Path="Log.Application/Log.Application.csproj" />
+  <Project Path="Log.Domain/Log.Domain.csproj" />
+  <Project Path="Log.Infrastructure/Log.Infrastructure.csproj" />
+</Solution>
