@@ -1,2 +1,1 @@
 CREATE DATABASE "AuthDb";
-CREATE DATABASE "ProductDb";
